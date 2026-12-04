@@ -73,7 +73,7 @@ The detection engine processes normalized events for live monitoring and control
 - **Programming language:** Python
 - **Network assessment:** Nmap
 - **Packet monitoring:** Scapy
-- **Manual packet capture:**Wireshark
+- **Manual packet capture:** Wireshark
 - **Dashboard and data handling:** Streamlit, Pandas
 - **Reporting:** Jinja2 and HTML
 - **Testing:** Python `unittest`
