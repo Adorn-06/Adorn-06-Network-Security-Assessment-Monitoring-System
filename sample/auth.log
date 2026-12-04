@@ -1,0 +1,9 @@
+Nov 30 14:11:20 metasploitable sshd[2101]: Failed password for invalid user root from 192.168.56.102 port 45412 ssh2
+Nov 30 14:11:23 metasploitable sshd[2101]: Failed password for invalid user admin from 192.168.56.102 port 44014 ssh2
+Nov 30 14:11:26 metasploitable sshd[2101]: Failed password for invalid user msfadmin from 192.168.56.102 port 44453 ssh2
+Nov 30 14:11:29 metasploitable sshd[2101]: Failed password for invalid user user from 192.168.56.102 port 44299 ssh2
+Nov 30 14:11:32 metasploitable sshd[2101]: Failed password for invalid user test from 192.168.56.102 port 46001 ssh2
+Nov 30 14:11:35 metasploitable sshd[2101]: Failed password for invalid user oracle from 192.168.56.102 port 45121 ssh2
+Nov 30 14:11:38 metasploitable sshd[2101]: Failed password for invalid user postgres from 192.168.56.102 port 47733 ssh2
+Nov 30 14:11:41 metasploitable sshd[2101]: Failed password for invalid user guest from 192.168.56.102 port 44784 ssh2
+Nov 30 14:11:46 metasploitable sshd[2111]: Accepted password for msfadmin from 192.168.56.102 port 44444 ssh2
