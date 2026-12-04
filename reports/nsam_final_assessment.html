@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSAM - Final Assessment Report</title>
+<style>
+body {font-family:Arial,sans-serif;max-width:1050px;margin:35px auto;
+padding:0 22px;color:#222;line-height:1.6}
+h1,h2 {color:#17365d}
+h1 {border-bottom:3px solid #17365d;padding-bottom:12px}
+h2 {margin-top:34px;border-bottom:1px solid #ddd;padding-bottom:6px}
+table {width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}
+th,td {border:1px solid #ccc;padding:9px;text-align:left;vertical-align:top}
+th {background:#eaf0f7}
+.card {background:#f3f6fa;padding:14px;border-left:4px solid #17365d;margin:16px 0}
+.note {background:#fff7e6;padding:12px;border-left:4px solid #d99b22}
+.small {color:#666;font-size:12px}
+@media print {body {margin:10mm;max-width:none}}
+</style>
+</head>
+<body>
+
+<h1>Network Security Assessment &amp; Monitoring System</h1>
+<p><b>Final Lab Assessment Report</b><br>
+Generated: 30 November 2026 19:30:52<br>
+Assessment target: 192.168.56.102<br>
+Authorized lab scope: 192.168.56.0/24</p>
+
+<h2>1. Executive Summary</h2>
+<div class="card">
+This report separates verified live assessment results from controlled
+detection simulation records. The live assessment identified one active
+lab host, one open TCP service, and one RDP exposure/misconfiguration
+finding. The system recorded a port-change alert when TCP port 3389
+was detected on the Windows target. A controlled port scan launched
+from the Kali Linux host was also detected as a high-severity PORT_SCAN
+alert.
+</div>
+
+<p><b>Live assessment summary</b></p>
+<ul>
+<li>Target hosts discovered: 1</li>
+<li>Open ports recorded for the target: 1</li>
+<li>Open vulnerability/misconfiguration findings: 1</li>
+<li>Recorded scan operations: 4</li>
+<li>Verified live lab alerts: 2</li>
+<li>Live traffic monitoring: Captured and stored traffic involving the Kali and Windows lab hosts.</li>
+</ul>
+
+<h2>2. Scope and Lab Environment</h2>
+<p>The assessment target was the Windows virtual machine at
+192.168.56.102, hosted in an isolated VirtualBox host-only network.
+Testing was restricted to the authorized lab environment.</p>
+
+<h2>3. Live Host Discovery</h2>
+<table><thead><tr><th>IP Address</th><th>Hostname Label</th><th>OS Fingerprint</th><th>Vendor</th></tr></thead><tbody><tr><td>192.168.56.102</td><td>windows-lab</td><td>Microsoft Windows 10-11</td><td>Oracle VirtualBox virtual NIC</td></tr></tbody></table>
+
+<p class="note">The hostname label was manually standardized to
+windows-lab in the database after reviewing the OS identification.
+It should not be interpreted as independently verified DNS information.</p>
+
+<h2>4. Live Port and Service Assessment</h2>
+<table><thead><tr><th>Port</th><th>Protocol</th><th>Service</th><th>State</th></tr></thead><tbody><tr><td>3389</td><td>tcp</td><td>ms-wbt-server</td><td>open</td></tr></tbody></table>
+
+<p>The recorded scan identified TCP port 3389, associated with
+Microsoft Remote Desktop Protocol (RDP).</p>
+
+<h2>5. Vulnerability and Misconfiguration Assessment</h2>
+<table><thead><tr><th>Finding ID</th><th>Port</th><th>Severity</th><th>Tool Score</th><th>Description</th><th>Recommendation</th></tr></thead><tbody><tr><td>MISCONFIG-3389</td><td>3389</td><td>Medium</td><td>6.5</td><td>RDP exposed: RDP is a frequent brute-force and exploit target.</td><td>Restrict via VPN/firewall; enable NLA and MFA.</td></tr></tbody></table>
+
+<p class="small">MISCONFIG-3389 is an application-generated
+misconfiguration finding, not a confirmed CVE. The stored score of
+6.5 is the tool's recorded score and should not be represented as an
+independently validated official CVSS assessment. No exploitation is
+claimed.</p>
+
+<h2>6. Scan History</h2>
+<table><thead><tr><th>Timestamp</th><th>Operation</th><th>Target</th><th>Hosts Reported</th></tr></thead><tbody><tr><td>29 Nov 2026 02:19:33</td><td>discovery</td><td>192.168.56.102</td><td>1</td></tr><tr><td>29 Nov 2026 02:21:04</td><td>ports</td><td>192.168.56.102</td><td>1</td></tr><tr><td>29 Nov 2026 03:15:29</td><td>discovery</td><td>192.168.56.102</td><td>1</td></tr><tr><td>29 Nov 2026 03:15:46</td><td>discovery</td><td>192.168.56.102</td><td>1</td></tr></tbody></table>
+
+<h2>7. Change Monitoring</h2>
+<table><thead><tr><th>Timestamp</th><th>Change Type</th><th>Details</th></tr></thead><tbody><tr><td>27 Nov 2026 21:21:07</td><td>DEVICE_NEW</td><td>08:00:27:AA:02:02 PCS Systemtechnik/Oracle VirtualBox</td></tr><tr><td>29 Nov 2026 02:21:04</td><td>PORT_OPENED</td><td>3389/tcp ms-wbt-server</td></tr><tr><td>29 Nov 2026 02:21:04</td><td>PORT_CLOSED</td><td>22/tcp</td></tr><tr><td>29 Nov 2026 03:04:07</td><td>VULN_NEW</td><td>MISCONFIG-3389 on port 3389</td></tr></tbody></table>
+
+<p>The change history includes detection of TCP 3389 opening and
+TCP 22 closing during the recorded port assessment.</p>
+<p><b>Historical data note:</b> The DEVICE_NEW entry is historical
+database data from an earlier monitoring run. Its MAC address is not
+treated as the independently verified current MAC address of the
+Windows target.</p>
+
+<h2>8. Live Security Alert Evidence</h2>
+<table><thead><tr><th>Timestamp</th><th>Severity</th><th>Rule</th><th>Source IP</th><th>Description</th><th>MITRE ATT&amp;CK</th></tr></thead><tbody><tr><td>29 Nov 2026 02:21:04</td><td>High</td><td>NEW_PORT_OPEN</td><td>192.168.56.102</td><td>New open port 3389/tcp (ms-wbt-server ) since last scan</td><td>T1046</td></tr><tr><td>30 Nov 2026 01:10:49</td><td>High</td><td>PORT_SCAN</td><td>192.168.56.101</td><td>192.168.56.101 probed 20 distinct ports in 10s (SYN probes)</td><td>T1046</td></tr></tbody></table>
+
+<p>The NEW_PORT_OPEN alert records the discovery of TCP port 3389
+during a comparison with the previous scan. It identifies the Windows
+target (192.168.56.102). The PORT_SCAN alert identifies the Kali Linux
+host (192.168.56.101) as the source that probed 20 distinct ports
+within 10 seconds during controlled testing. These alerts demonstrate
+port-change monitoring and live scan detection within the authorized
+lab network.</p>
+
+<h2>9. Simulated Detection and Validation Results</h2>
+<p>The following records are retained as controlled demonstration or
+validation scenarios. They are not evidence that these attacks occurred
+on the live Windows target.</p>
+<table><thead><tr><th>Timestamp</th><th>Severity</th><th>Detection Rule</th><th>Recorded IP</th><th>Scenario Description</th><th>MITRE ATT&amp;CK</th></tr></thead><tbody><tr><td>27 Nov 2026 21:11:13</td><td>High</td><td>SSH_BRUTE_FORCE</td><td>192.168.56.102</td><td>8 failed SSH logins within 60s from 192.168.56.102</td><td>T1110</td></tr><tr><td>27 Nov 2026 21:11:39</td><td>Critical</td><td>SUCCESS_AFTER_BRUTE</td><td>192.168.56.102</td><td>Successful SSH login for &#x27;msfadmin&#x27; within 300s of 8 failures - possible compromise</td><td>T1110</td></tr><tr><td>27 Nov 2026 21:16:20</td><td>High</td><td>PORT_SCAN</td><td>192.168.56.150</td><td>192.168.56.150 probed 20 distinct ports in 10s (Xmas probes)</td><td>T1046</td></tr><tr><td>27 Nov 2026 21:17:40</td><td>High</td><td>PORT_SCAN</td><td>192.168.56.102</td><td>192.168.56.102 probed 20 distinct ports in 10s (SYN probes)</td><td>T1046</td></tr><tr><td>27 Nov 2026 21:18:11</td><td>Medium</td><td>HOST_SWEEP</td><td>192.168.56.102</td><td>192.168.56.102 probed 15 different hosts in 10s</td><td>T1018</td></tr><tr><td>27 Nov 2026 21:18:59</td><td>Critical</td><td>SYN_FLOOD</td><td>192.168.56.250</td><td>100 SYNs vs 0 ACKs in 5s from 192.168.56.250</td><td>T1498</td></tr><tr><td>27 Nov 2026 21:19:05</td><td>Medium</td><td>ML_ANOMALY</td><td>-</td><td>Traffic interval unusual (pps=56, dns=9, icmp=9) per Isolation Forest</td><td></td></tr><tr><td>27 Nov 2026 21:19:58</td><td>Critical</td><td>ARP_SPOOF</td><td>192.168.56.1</td><td>192.168.56.1 (gateway) changed MAC 0a:00:27:00:00:01 -&gt; 08:00:27:AA:02:02 within 35s (possible ARP poisoning)</td><td>T1557.002</td></tr><tr><td>27 Nov 2026 21:20:02</td><td>Medium</td><td>SLOW_PORT_SCAN</td><td>192.168.56.160</td><td>192.168.56.160 probed 40 distinct ports over 300s (low-and-slow scan)</td><td>T1046</td></tr><tr><td>27 Nov 2026 21:20:08</td><td>Medium</td><td>DNS_LONG_QUERY</td><td>192.168.56.103</td><td>Suspicious DNS label (59 chars, entropy 4.4): agvsbg93b3jszgv4zmlsdhjhdglvbmrhdgfjahvuazawmdeymzq1njc4ota.... (tunnelling?)</td><td>T1071.004</td></tr><tr><td>27 Nov 2026 21:20:19</td><td>Critical</td><td>SYN_FLOOD_DISTRIBUTED</td><td>192.168.56.104</td><td>100 SYNs from 98 different sources to 192.168.56.104 in 5s, few handshakes completed</td><td>T1498</td></tr><tr><td>27 Nov 2026 21:21:08</td><td>Medium</td><td>NEW_PORT_OPEN</td><td>192.168.56.104</td><td>New open port 8080/tcp (http-proxy ) since last scan</td><td>T1046</td></tr><tr><td>27 Nov 2026 21:21:08</td><td>Medium</td><td>NEW_DEVICE</td><td>192.168.56.77</td><td>Unknown device appeared: 192.168.56.77 DE:AD:BE:EF:00:77 Unknown</td><td>T1200</td></tr><tr><td>27 Nov 2026 21:21:11</td><td>High</td><td>WEB_SQLI</td><td>192.168.56.102</td><td>1 SQLi attempt(s), e.g. GET /login.php?id=1%20UNION%20SELECT%20user,password%20FROM%20users 200 UA=Mozil</td><td>T1190</td></tr><tr><td>27 Nov 2026 21:21:11</td><td>High</td><td>WEB_PATHTRAVERSAL</td><td>192.168.56.102</td><td>2 PathTraversal attempt(s), e.g. GET /page.php?f=../../etc/passwd 200 UA=Mozilla/5.0</td><td>T1190</td></tr><tr><td>27 Nov 2026 21:21:11</td><td>Medium</td><td>WEB_XSS</td><td>192.168.56.102</td><td>1 XSS attempt(s), e.g. GET /search?q=&lt;script&gt;alert(1)&lt;/script&gt; 200 UA=Mozilla/5.0</td><td>T1190</td></tr><tr><td>27 Nov 2026 21:21:11</td><td>High</td><td>WEB_CMDINJ</td><td>192.168.56.102</td><td>1 CmdInj attempt(s), e.g. GET /ping?host=127.0.0.1;cat%20/etc/passwd 200 UA=Mozilla/5.0</td><td>T1190</td></tr><tr><td>27 Nov 2026 21:21:11</td><td>Medium</td><td>WEB_SCANNERUA</td><td>192.168.56.102</td><td>40 ScannerUA attempt(s), e.g. GET /admin2 404 UA=Nikto/2.5</td><td>T1190</td></tr><tr><td>27 Nov 2026 21:21:11</td><td>Medium</td><td>WEB_ENUM</td><td>192.168.56.102</td><td>40 403/404 responses (content discovery scan)</td><td>T1595.003</td></tr></tbody></table>
+
+<p>Scenarios represented in the stored records include brute-force
+activity, port scanning, host discovery sweeps, web attack patterns,
+SYN flood behavior, suspicious DNS activity, ARP spoofing indicators,
+and traffic anomaly detection.</p>
+
+<h2>10. Recommendations</h2>
+<ol>
+<li>Restrict Remote Desktop access to trusted hosts or a VPN.</li>
+<li>Enable Network Level Authentication (NLA) and multi-factor authentication where supported.</li>
+<li>Apply firewall rules to limit access to TCP port 3389.</li>
+<li>Monitor Windows authentication events for repeated failed logons.</li>
+<li>Perform follow-up scans after remediation to verify configuration changes.</li>
+<li>Continue testing detection rules with clearly labelled controlled scenarios.</li>
+</ol>
+
+<h2>11. Limitations</h2>
+<ul>
+<li>The live assessment evidence in this report is limited to the recorded Windows VM target.</li>
+<li>Other device and vulnerability records in the shared database are excluded from the live assessment summary.</li>
+<li>Simulated alerts are presented separately and are not treated as real incidents.</li>
+<li>The RDP finding identifies an exposure/configuration risk; it does not establish that the host was compromised.</li>
+<li>Only the operations recorded in the database are represented here.</li>
+</ul>
+
+<h2>12. Conclusion</h2>
+<p>The live lab assessment demonstrated host discovery, port and service
+identification, RDP exposure detection, database-backed change tracking,
+and security alert generation. Separate simulation records demonstrate
+additional detection scenarios. Together, these results illustrate the
+NSAM project's assessment and monitoring capabilities while preserving
+the distinction between live testing and simulated validation.</p>
+
+<p class="small">Prepared from the NSAM SQLite database. This report does
+not modify the original database or the built-in report generator.</p>
+</body>
+</html>
