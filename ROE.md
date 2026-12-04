@@ -2,9 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Project | Network Security Assessment & Monitoring System |
-| Team members | _(names + roll numbers)_ |
-| Faculty / authorizer | _(name, signature, date)_ |
+| Project | Network Security Assessment & Monitoring System 
 | Authorized IP range | `192.168.56.0/24` (VirtualBox host-only lab network) |
 | Authorized systems | Kali Linux scanner (`192.168.56.101`, interface `eth1`); Windows VM target (`192.168.56.102`) |
 | Network configuration | Kali uses NAT (`eth0`) for internet access and the host-only adapter (`eth1`) for lab traffic. The Windows target uses the host-only network. |
